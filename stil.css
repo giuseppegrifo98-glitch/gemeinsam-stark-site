@@ -205,3 +205,4 @@ footer .zweig-marke{margin-top:20px}
 .roadmap p{margin-top:8px;color:var(--leise)}
 .hinweis-klein{margin-top:24px;font-size:17px;color:var(--leise);border-top:1.5px dashed rgba(242,182,50,.5);padding-top:14px}
 .titel--links{text-align:left}.titel--links h2::after{margin-left:0}
+@media(min-width:760px){.karten--5 li:last-child{grid-column:1/-1}}
