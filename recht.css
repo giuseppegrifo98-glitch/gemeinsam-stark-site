@@ -1,0 +1,9 @@
+/* Impressum und Datenschutz */
+.recht { max-width: 760px; margin: 0 auto; padding: calc(var(--kopf-h) + 48px) clamp(18px, 5vw, 40px) 80px; }
+.recht h1 { font-size: clamp(34px, 20px + 3vw, 52px); }
+.recht h2 { font-size: clamp(22px, 18px + 1vw, 28px); margin-top: 1.6em; }
+.recht a { color: var(--gruen); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.platzhalter { background: #fff176; color: #3a3000; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+.recht .hinweis { padding: 14px 18px; border-left: 4px solid var(--orange); background: #fff; border-radius: 10px; }
+.kopf--fest { background: rgba(20, 33, 63, .96); box-shadow: 0 1px 0 rgba(201, 154, 91, .45); }
+.zurueck { color: #fff; min-height: 44px; display: inline-flex; align-items: center; font-size: 15px; text-underline-offset: 3px; }

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gemeinsam Stark · Menschen verbinden. Hoffnung geben.</title>
+<meta name="description" content="Gemeinsam Stark ist eine Gemeinschaft für Menschlichkeit, Zusammenhalt und echte Hilfe. Wir besuchen Seniorenheime, Pflegeheime und Einrichtungen für Menschen mit Behinderung, bringen Musik mit und schenken Zeit.">
+<meta name="robots" content="noindex">
+<!-- TODO vor dem Livegang: noindex entfernen -->
+<meta name="theme-color" content="#0b1430">
+<meta property="og:title" content="Gemeinsam Stark">
+<meta property="og:description" content="Menschen verbinden. Hoffnung geben. Dies ist erst der Anfang.">
+<link rel="icon" href="assets/logo.png?v=2">
+<link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6">
+<script src="fruh.js?v=3"></script>
+</head>
+<body>
+
+<div class="fortschritt" aria-hidden="true"><span></span></div>
+
+<header class="kopf">
+  <a class="marke" href="#start" aria-label="Gemeinsam Stark, zum Anfang">
+    <img src="assets/logo.png?v=2" alt="" width="44" height="44">
+    <span>Gemeinsam Stark</span>
+  </a>
+  <a class="knopf knopf--klein" href="#unterstuetzen">Unterstützen</a>
+</header>
+
+<main>
+
+<!-- ============ 1 HERO: Morgendämmerung, Handpan, Funken ============ -->
+<section class="hero" id="start">
+  <div class="hero__himmel" aria-hidden="true"></div>
+  <div class="hero__sonne" aria-hidden="true"><div class="hero__strahlen"></div></div>
+  <canvas class="hero__funken" id="funken" aria-hidden="true"></canvas>
+
+  <div class="hero__text">
+    <p class="hero__vorzeile">Gemeinsam Stark · auf dem Weg zum Verein</p>
+    <h1 class="hero__titel"><span class="zeile">Menschen verbinden.</span><span class="zeile zeile--warm">Hoffnung geben.</span></h1>
+    <p class="hero__satz">Eine Gemeinschaft für Menschlichkeit, Zusammenhalt und echte Hilfe. Wir besuchen Menschen, die selten Besuch bekommen, bringen Musik mit und schenken Zeit.</p>
+    <a class="knopf" href="#unterstuetzen">Unterstützer werden</a>
+  </div>
+
+  <figure class="handpan-buehne">
+    <div class="handpan" id="handpan" role="group" aria-label="Spielbare Handpan in D-Kurd. Jedes Feld ist ein Ton.">
+      <div class="handpan__welle" aria-hidden="true"></div>
+      <svg viewBox="0 0 400 400" aria-hidden="true" class="handpan__koerper">
+        <defs>
+          <radialGradient id="hpStahl" cx="38%" cy="28%" r="85%">
+            <stop offset="0" stop-color="#7b869b"/>
+            <stop offset=".4" stop-color="#3b4459"/>
+            <stop offset="1" stop-color="#151a29"/>
+          </radialGradient>
+          <radialGradient id="hpGlanz" cx="32%" cy="22%" r="42%">
+            <stop offset="0" stop-color="#ffe6bf" stop-opacity=".6"/>
+            <stop offset="1" stop-color="#ffe6bf" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="hpRand" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd89a"/>
+            <stop offset=".5" stop-color="#9a6d36"/>
+            <stop offset="1" stop-color="#ffd89a"/>
+          </linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="194" fill="url(#hpStahl)"/>
+        <circle cx="200" cy="200" r="194" fill="url(#hpGlanz)"/>
+        <circle cx="200" cy="200" r="193" fill="none" stroke="url(#hpRand)" stroke-width="3"/>
+      </svg>
+    </div>
+    <figcaption class="notiz">Tipp drauf. Jeder Ton schickt Licht los.</figcaption>
+  </figure>
+
+  <a class="weiter" href="#mission" aria-label="Weiter nach unten"><span></span></a>
+</section>
+
+<!-- ============ 2 BAND ============ -->
+<div class="band" aria-label="Unsere Werte: Gemeinschaft, Hilfe, Musik, Menschlichkeit, Zusammenhalt">
+  <div class="band__spur" aria-hidden="true">
+    <span>Gemeinschaft</span><i></i><span>Hilfe</span><i></i><span>Musik</span><i></i><span>Menschlichkeit</span><i></i><span>Zusammenhalt</span><i></i>
+    <span>Gemeinschaft</span><i></i><span>Hilfe</span><i></i><span>Musik</span><i></i><span>Menschlichkeit</span><i></i><span>Zusammenhalt</span><i></i>
+  </div>
+</div>
+
+<!-- ============ 3 MISSION: Text leuchtet beim Scrollen auf ============ -->
+<section class="mission" id="mission">
+  <p class="mission__klein">Unsere Mission</p>
+  <p class="mission__text" id="missionText">Wir sind eine Gemeinschaft von Menschen, die sich für eine bessere Welt einsetzen. Durch Hilfsprojekte, Musik und Zusammenhalt wollen wir Hoffnung schaffen und Leben verändern. Gemeinsam und nachhaltig.</p>
+</section>
+
+<!-- ============ 4 HERZ: Punkte werden zu einem Herz ============ -->
+<section class="herz" id="herz">
+  <div class="herz__klebe">
+    <canvas class="herz__bild" id="herzBild" aria-hidden="true"></canvas>
+    <div class="herz__texte">
+      <p class="herz__satz herz__satz--1">Jeder für sich ist allein.</p>
+      <p class="herz__satz herz__satz--2">Dann gehen wir aufeinander zu.</p>
+      <p class="herz__satz herz__satz--3">Hand in Hand sind wir ein Herz.</p>
+    </div>
+  </div>
+</section>
+
+<figure class="bildband">
+  <img src="assets/bilder/band-gemeinschaft-1600.jpg?v=1" srcset="assets/bilder/band-gemeinschaft-900.jpg?v=1 900w, assets/bilder/band-gemeinschaft-1600.jpg?v=1 1600w" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration: Menschen jeden Alters stehen Hand in Hand auf einem Hügel und schauen in die aufgehende Sonne">
+  <figcaption><span class="bildband__hand">Zukunft gemeinsam gestalten</span><span class="bildband__satz">Gemeinsam gestalten wir eine bessere Zukunft. Für alle.</span></figcaption>
+</figure>
+
+<!-- ============ 5 WERTE ============ -->
+<section class="abschnitt abschnitt--hell werte" id="werte">
+  <div class="enge">
+    <h2>Wofür wir stehen</h2>
+  </div>
+  <ol class="werteliste">
+    <li class="wert wert--blau"><span class="wert__nr">1</span><strong>Gemeinschaft</strong><span class="wert__text">Wir bringen Menschen zusammen und stärken das Miteinander.</span></li>
+    <li class="wert wert--gruen"><span class="wert__nr">2</span><strong>Hilfe</strong><span class="wert__text">Wir unterstützen dort, wo Hilfe gebraucht wird.</span></li>
+    <li class="wert wert--orange"><span class="wert__nr">3</span><strong>Musik</strong><span class="wert__text">Musik verbindet, inspiriert und schenkt Hoffnung.</span></li>
+    <li class="wert wert--gruen"><span class="wert__nr">4</span><strong>Menschlichkeit</strong><span class="wert__text">Respekt, Mitgefühl und Nächstenliebe stehen bei uns im Mittelpunkt.</span></li>
+    <li class="wert wert--blau"><span class="wert__nr">5</span><strong>Zusammenhalt</strong><span class="wert__text">Gemeinsam sind wir stark, heute und in Zukunft.</span></li>
+  </ol>
+</section>
+
+<!-- ============ 6 ORTE ============ -->
+<section class="abschnitt abschnitt--creme" id="vorhaben">
+  <div class="enge">
+    <h2>Wohin wir gehen</h2>
+    <p class="einleitung">Wir fangen in der Nähe an. Dort, wo ein Nachmittag mit Musik und einem offenen Ohr viel bedeutet.</p>
+  </div>
+  <ul class="orte">
+    <li class="ort einblenden">
+      <div class="ort__symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V20L24 8l16 12v20M18 40V28h12v12"/></svg></div>
+      <h3>Seniorenheime</h3>
+      <p>Zeit haben, zuhören, zusammen singen oder einfach dasitzen und der Musik folgen.</p>
+    </li>
+    <li class="ort einblenden">
+      <div class="ort__symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="12" r="5"/><path d="M14 40l4-16h12l4 16M18 30h12"/></svg></div>
+      <h3>Einrichtungen für Menschen mit Behinderung</h3>
+      <p>Musik ist eine Sprache, die keine Worte braucht. Mitspielen darf jeder.</p>
+    </li>
+    <li class="ort einblenden">
+      <div class="ort__symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40s-14-8.5-14-19a8 8 0 0 1 14-5 8 8 0 0 1 14 5c0 10.5-14 19-14 19z"/><path d="M20 22h8M24 18v8"/></svg></div>
+      <h3>Kranken&shy;häuser und Pflegeheime</h3>
+      <p>Ein bisschen Leichtigkeit an Orten, an denen die Tage oft lang sind.</p>
+    </li>
+    <li class="ort einblenden">
+      <div class="ort__symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="26" rx="16" ry="10"/><circle cx="24" cy="26" r="4"/><circle cx="14" cy="23" r="2.5"/><circle cx="34" cy="23" r="2.5"/><circle cx="24" cy="18" r="2.5"/></svg></div>
+      <h3>Musik zum Mitmachen</h3>
+      <p>Wir zeigen die Handpan und bringen ein paar Töne bei. Noten braucht dafür niemand.</p>
+    </li>
+    <li class="ort ort--spaeter einblenden">
+      <div class="ort__symbol"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30c-4 0-6-3-6-6s3-5 5-4M34 30c4 0 6-3 6-6s-3-5-5-4"/><ellipse cx="24" cy="31" rx="9" ry="7"/><circle cx="17" cy="15" r="3"/><circle cx="31" cy="15" r="3"/></svg></div>
+      <h3>Später auch Tiere</h3>
+      <p>Tierheime und Gnadenhöfe stehen auf unserer Liste, sobald wir mehr Hände haben.</p>
+    </li>
+  </ul>
+</section>
+
+<figure class="bildband bildband--hell-oben">
+  <img src="assets/bilder/band-handpan-1600.jpg?v=1" srcset="assets/bilder/band-handpan-900.jpg?v=1 900w, assets/bilder/band-handpan-1600.jpg?v=1 1600w" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration: ältere und junge Hände spielen gemeinsam auf einer Handpan, goldenes Licht steigt auf">
+  <figcaption><span class="bildband__hand">Musik verbindet</span><span class="bildband__satz">Ein paar Töne, und ein Raum wird wärmer.</span></figcaption>
+</figure>
+
+<!-- ============ 7 BESUCH ============ -->
+<section class="abschnitt abschnitt--nacht besuch" id="besuch">
+  <div class="besuch__licht" aria-hidden="true"></div>
+  <div class="enge">
+    <h2>So stellen wir uns einen Besuch vor</h2>
+    <p class="einleitung">Noch ist das ein Plan. So soll es ablaufen, wenn eine Einrichtung uns einlädt.</p>
+  </div>
+  <ol class="ablauf">
+    <li><span class="ablauf__zahl">1</span><div><h3>Wir fragen zuerst</h3><p>Wir sprechen mit der Einrichtung ab, was passt: wann, wie lange, für wen.</p></div></li>
+    <li><span class="ablauf__zahl">2</span><div><h3>Wir kommen mit Musik</h3><p>Handpan und Stimme, ruhig und ohne Bühne. Mitten unter den Menschen.</p></div></li>
+    <li><span class="ablauf__zahl">3</span><div><h3>Wer mag, spielt selbst</h3><p>Ein paar Töne auf der Handpan gehen sofort, auch ohne Übung.</p></div></li>
+    <li><span class="ablauf__zahl">4</span><div><h3>Wir kommen wieder</h3><p>Ein Besuch ist schön. Wiederkommen schafft Vertrauen.</p></div></li>
+  </ol>
+</section>
+
+<!-- ============ 8 KEINE BEDINGUNGEN ============ -->
+<section class="jeder" id="jeder">
+  <div class="jeder__strahlen" aria-hidden="true"></div>
+  <p class="jeder__vor">Ob jung oder alt. Mit Erfahrung oder einfach mit einem großen Herzen.</p>
+  <h2 class="jeder__titel">Werde Teil von etwas Großem.</h2>
+  <div class="stempel" id="stempel">
+    <span class="stempel__oben">Teilnahme&shy;bedingungen</span>
+    <span class="stempel__wort">Keine.</span>
+    <span class="stempel__unten">Jeder kann mitmachen. Jede Hilfe zählt.</span>
+  </div>
+</section>
+
+<!-- ============ 9 WEG ============ -->
+<section class="abschnitt abschnitt--hell weg" id="weg">
+  <div class="enge">
+    <h2>Unser Weg</h2>
+    <p class="einleitung">Wir wollen viel. Darum gehen wir Schritt für Schritt und sagen ehrlich, wo wir gerade stehen.</p>
+  </div>
+  <ol class="stufen" id="stufen">
+    <li class="stufe">
+      <span class="stufe__punkt" aria-hidden="true"></span>
+      <p class="stufe__wann">Jetzt</p>
+      <h3>Besuche in der Nähe</h3>
+      <p>Seniorenheime, Pflegeheime, Einrichtungen für Menschen mit Behinderung. Musik, Zeit und Gespräche.</p>
+    </li>
+    <li class="stufe">
+      <span class="stufe__punkt" aria-hidden="true"></span>
+      <p class="stufe__wann">Als Nächstes</p>
+      <h3>Den Verein gründen</h3>
+      <p>Damit alles einen festen Rahmen bekommt: Mitglieder, klare Regeln und offene Zahlen.</p>
+    </li>
+    <li class="stufe">
+      <span class="stufe__punkt" aria-hidden="true"></span>
+      <p class="stufe__wann">Mit Unterstützung</p>
+      <h3>Größere Hilfsprojekte</h3>
+      <ul class="stufe__liste">
+        <li>Waisenhäuser und benachteiligte Menschen unterstützen</li>
+        <li>Hilfsprojekte im In- und Ausland</li>
+        <li>Musikprojekte und Events, die verbinden und Freude schenken</li>
+        <li>Aufklärung, Bewusstsein und Inspiration durch Medien und Veranstaltungen</li>
+      </ul>
+      <p class="stufe__hinweis">Dafür brauchen wir Menschen und Partner, die mitziehen. Genau dafür gibt es diese Seite.</p>
+    </li>
+  </ol>
+</section>
+
+<figure class="bildband bildband--text-oben">
+  <img src="assets/bilder/band-haende-1600.jpg?v=1" srcset="assets/bilder/band-haende-900.jpg?v=1 900w, assets/bilder/band-haende-1600.jpg?v=1 1600w" sizes="100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="Illustration: eine alte und eine junge Hand halten gemeinsam ein leuchtendes Herz">
+  <figcaption><span class="bildband__hand">Jede Tat zählt</span><span class="bildband__satz">Gemeinsam können wir mehr bewirken.</span></figcaption>
+</figure>
+
+<!-- ============ 10 UNTERSTÜTZEN ============ -->
+<section class="abschnitt abschnitt--nacht unterstuetzen" id="unterstuetzen">
+  <div class="unterstuetzen__licht" aria-hidden="true"></div>
+  <div class="enge">
+    <h2>Unterstützer gesucht</h2>
+    <p class="einleitung">Mit jeder Hand, die dazukommt, wird mehr möglich. Vielleicht ist deine dabei.</p>
+  </div>
+
+  <div class="wege">
+    <article class="weg-karte weg-karte--1">
+      <h3>Einrichtungen</h3>
+      <p>Sie leiten ein Heim oder eine Einrichtung und möchten Ihren Bewohnern einen Nachmittag mit Musik schenken? Sprechen Sie uns an. Für Sie entstehen keine Kosten.</p>
+    </article>
+    <article class="weg-karte weg-karte--2">
+      <h3>Helfer und Musiker</h3>
+      <p>Du hast Zeit, ein Instrument, eine Stimme oder einfach ein großes Herz? Dann bring deine Zeit und deine Talente ein und komm mit zu den Besuchen.</p>
+    </article>
+    <article class="weg-karte weg-karte--3">
+      <h3>Partner und Förderer</h3>
+      <p>Unternehmen, Stiftungen oder Menschen, die größere Projekte möglich machen wollen. Mit euch gehen wir die nächsten Schritte schneller.</p>
+    </article>
+    <article class="weg-karte weg-karte--4">
+      <h3>Botschafter</h3>
+      <p>Erzähl anderen von unserer Mission. Teile unsere Beiträge. So finden uns die Menschen, die wir noch suchen.</p>
+    </article>
+  </div>
+
+  <div class="mitglied enge">
+    <h3>Wenn der Verein steht: deine Vorteile als Mitglied</h3>
+    <ul>
+      <li>Werde Teil einer starken Gemeinschaft</li>
+      <li>Regelmäßige Einblicke in unsere Projekte</li>
+      <li>Einladung zu Events und Aktionen</li>
+      <li>Gemeinsam Gutes tun und wachsen</li>
+    </ul>
+  </div>
+
+  <div class="ehrlich enge">
+    <h3>Zum Thema Geld</h3>
+    <p>Spenden nehmen wir erst an, wenn der Verein gegründet ist und es ein eigenes Vereinskonto gibt. Bis dahin hilft uns am meisten ein Gespräch, ein Kontakt oder deine Zeit.</p>
+  </div>
+
+  <div class="kontakt enge">
+    <a class="knopf knopf--gross" href="https://www.instagram.com/gemeinsamstarkverein/" rel="noopener">Schreib uns auf Instagram</a>
+    <!-- TODO: Postfach kontakt@gemeinsamstarkverein.de existiert noch nicht. Erst verlinken, wenn es eingerichtet ist. -->
+    <!-- Sobald das Postfach existiert, diese Zeile wieder einblenden:
+    <p class="kontakt__mail">oder per E-Mail an <a href="mailto:kontakt@gemeinsamstarkverein.de">kontakt@gemeinsamstarkverein.de</a></p>
+    -->
+  </div>
+</section>
+
+<!-- ============ 11 AWAKENING ============ -->
+<section class="abschnitt abschnitt--hell awakening" id="awakening">
+  <div class="enge">
+    <h2>Gemeinsam mit Awakening</h2>
+    <p class="einleitung">Awakening ist eine Community für Menschen, die offen reden und sich gegenseitig stärken wollen. Gemeinsam Stark ist der Teil, in dem wir rausgehen und anpacken.</p>
+  </div>
+  <div class="kreise" aria-hidden="true">
+    <div class="kreis kreis--a"><span>Awakening</span></div>
+    <div class="kreis kreis--b"><span>Gemeinsam<br>Stark</span></div>
+    <div class="kreise__mitte">Gute<br>Taten</div>
+  </div>
+  <p class="enge awakening__satz">Wer bei Awakening ist, kann bei uns mit anpacken. Und wer bei uns hilft, findet bei Awakening Menschen zum Reden. <a href="https://awakening.community" rel="noopener">awakening.community</a></p>
+</section>
+
+<!-- ============ 12 FRAGEN ============ -->
+<section class="abschnitt abschnitt--creme fragen" id="fragen">
+  <div class="enge">
+    <h2>Häufige Fragen</h2>
+    <details>
+      <summary>Ist Gemeinsam Stark schon ein eingetragener Verein?</summary>
+      <p>Noch nicht. Wir sind eine Initiative auf dem Weg dorthin. Die Gründung ist unser nächster großer Schritt.</p>
+    </details>
+    <details>
+      <summary>Kostet das Mitmachen etwas?</summary>
+      <p>Nein. Es gibt keine Teilnahmebedingungen. Wer Zeit, Musik oder einfach ein offenes Ohr mitbringt, ist willkommen.</p>
+    </details>
+    <details>
+      <summary>Muss ich ein Instrument spielen können?</summary>
+      <p>Nein. Zuhören, da sein und Gespräche führen ist genauso wertvoll. Und die ersten Töne auf der Handpan gehen auch ohne Übung.</p>
+    </details>
+    <details>
+      <summary>Kann ich spenden?</summary>
+      <p>Noch nicht. Spenden nehmen wir erst an, wenn der Verein gegründet ist und ein eigenes Vereinskonto hat. So bleibt alles sauber und nachvollziehbar.</p>
+    </details>
+    <details>
+      <summary>Was haben Sie als Einrichtung davon?</summary>
+      <p>Einen Nachmittag mit Musik und Gesellschaft für Ihre Bewohner, abgestimmt auf Ihren Ablauf. Für Sie entstehen keine Kosten.</p>
+    </details>
+    <details>
+      <summary>Wie hängt das mit Awakening zusammen?</summary>
+      <p>Awakening ist die Community zum Austausch. Gemeinsam Stark ist der Teil, in dem aus Gesprächen gute Taten werden. Beides ist getrennt, arbeitet aber zusammen.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 13 SCHLUSS ============ -->
+<section class="schluss" id="schluss">
+  <div class="schluss__sonne" aria-hidden="true"></div>
+  <img src="assets/logo.png?v=2" alt="Logo von Gemeinsam Stark: Menschen unter einem Herz mit Musiknoten, getragen von zwei Händen" width="140" height="140" class="schluss__logo">
+  <p class="schluss__hand">Sei dabei. Sei die Veränderung. Sei Gemeinsam Stark.</p>
+  <h2>Dies ist erst der Anfang.</h2>
+  <p class="schluss__satz">Menschen verbinden. Hoffnung geben. Zukunft gemeinsam gestalten.</p>
+  <a class="knopf knopf--gross" href="#unterstuetzen">Unterstützer werden</a>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <p>Gemeinsam Stark · für eine bessere Welt · Initiative auf dem Weg zum Verein</p>
+  <nav><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="https://www.instagram.com/gemeinsamstarkverein/" rel="noopener">Instagram</a></nav>
+</footer>
+
+<div class="balken" id="balken">
+  <a class="knopf" href="#unterstuetzen">Unterstützer werden</a>
+</div>
+
+<script src="script.js?v=5"></script>
+</body>
+</html>
