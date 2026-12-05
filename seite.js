@@ -15,7 +15,7 @@
 
   /* Gerissene Ränder der Papierstücke (nach Größenänderung neu) */
   function risse(){
-    document.querySelectorAll('.blatt,.brief,.fragen details,.karten li,.stufen li,.schritte li').forEach(function(e){
+    document.querySelectorAll('.blatt,.brief,.fragen details,.karten li,.roadmap li,.schritte li').forEach(function(e){
       var w=e.offsetWidth,h=e.offsetHeight,nx=Math.max(6,Math.round(w/13)),ny=Math.max(3,Math.round(h/13)),p=[],i,j=function(){return (zuf()*zuf()*5.5).toFixed(1)+'px'};
       for(i=0;i<=nx;i++)p.push((i/nx*100).toFixed(1)+'% '+j());
       for(i=1;i<ny;i++)p.push('calc(100% - '+j()+') '+(i/ny*100).toFixed(1)+'%');

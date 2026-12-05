@@ -49,9 +49,9 @@ section{position:relative;padding:clamp(70px,10vw,116px) 0;background:var(--bg);
 .titel p{margin-top:20px;color:var(--leise);max-width:640px;margin-inline:auto}
 
 /* Papierstücke mit gerissenem Rand */
-.blatt,.brief,.fragen details,.karten li,.stufen li,.schritte li{position:relative;isolation:isolate;color:var(--tinte);--leise:var(--leise-hell);--akzent:var(--terra-tief);
+.blatt,.brief,.fragen details,.karten li,.roadmap li,.schritte li{position:relative;isolation:isolate;color:var(--tinte);--leise:var(--leise-hell);--akzent:var(--terra-tief);
   filter:drop-shadow(0 2px 1px rgba(20,12,4,.2)) drop-shadow(0 14px 16px rgba(20,12,4,.2))}
-.blatt::before,.brief::before,.fragen details::before,.karten li::before,.stufen li::before,.schritte li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stueck,#FFF9EA);clip-path:var(--riss)}
+.blatt::before,.brief::before,.fragen details::before,.karten li::before,.roadmap li::before,.schritte li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stueck,#FFF9EA);clip-path:var(--riss)}
 .blatt{padding:clamp(28px,5vw,52px)}
 .schief-l{transform:rotate(-.7deg)}.schief-r{transform:rotate(.6deg)}
 
@@ -189,3 +189,19 @@ footer a{color:#FFF3D9;display:inline-block;padding:10px 2px}
 footer .zweig-marke{margin-top:20px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knopf{transition:none}}
+
+/* Roadmap: senkrechter Weg mit Stationen, „Hier stehen wir“ leuchtet */
+.roadmap{list-style:none;margin:44px auto 0;padding:0 0 0 56px;max-width:760px;position:relative}
+.roadmap::before{content:"";position:absolute;left:21px;top:10px;bottom:30px;border-left:4px dashed rgba(142,53,22,.45)}
+.roadmap li{position:relative;padding:22px 22px 24px;margin-bottom:24px}
+.roadmap li:last-child{margin-bottom:0;--stueck:#E3EBDC}
+.roadmap li::after{content:"";position:absolute;left:-46px;top:26px;width:26px;height:26px;border-radius:50%;background:var(--papier);border:4px solid var(--terra-tief)}
+.roadmap li.jetzt{--stueck:#FFF0C4}
+.roadmap li.jetzt::after{left:-50px;top:22px;width:34px;height:34px;background:var(--senf);border-color:var(--terra);box-shadow:0 0 0 6px rgba(242,182,50,.35),0 0 18px rgba(242,182,50,.9)}
+.roadmap li:last-child::after{background:var(--gruen);border-color:var(--gruen)}
+.roadmap .wann{display:inline-block;font:700 25px/1 "Caveat",cursive;color:var(--terra-tief)}
+.roadmap li.jetzt .wann{background:var(--terra);color:#FFF6E2;padding:6px 12px 4px;border-radius:8px}
+.roadmap h3{margin-top:8px}
+.roadmap p{margin-top:8px;color:var(--leise)}
+.hinweis-klein{margin-top:24px;font-size:17px;color:var(--leise);border-top:1.5px dashed rgba(242,182,50,.5);padding-top:14px}
+.titel--links{text-align:left}.titel--links h2::after{margin-left:0}
