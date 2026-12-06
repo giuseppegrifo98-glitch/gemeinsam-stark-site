@@ -208,4 +208,5 @@ footer .zweig-marke{margin-top:20px}
 @media(min-width:760px){.karten--5 li:last-child{grid-column:1/-1}}
 
 /* Fuß: Awakening nur als ganz kleine Zeile */
-footer .zweig-klein{margin-top:22px;font-size:14px;opacity:.55;letter-spacing:.02em}
+footer .zweig-klein{margin-top:22px;font-size:14px;opacity:.7;letter-spacing:.02em}
+footer .zweig-klein a,footer p a{padding:0;text-decoration:underline;text-underline-offset:3px}
