@@ -49,9 +49,9 @@ section{position:relative;padding:clamp(70px,10vw,116px) 0;background:var(--bg);
 .titel p{margin-top:20px;color:var(--leise);max-width:640px;margin-inline:auto}
 
 /* Papierstücke mit gerissenem Rand */
-.blatt,.brief,.fragen details,.karten li,.roadmap li,.schritte li{position:relative;isolation:isolate;color:var(--tinte);--leise:var(--leise-hell);--akzent:var(--terra-tief);
+.blatt,.brief,.fragen details,.karten li,.schritte li{position:relative;isolation:isolate;color:var(--tinte);--leise:var(--leise-hell);--akzent:var(--terra-tief);
   filter:drop-shadow(0 2px 1px rgba(20,12,4,.2)) drop-shadow(0 14px 16px rgba(20,12,4,.2))}
-.blatt::before,.brief::before,.fragen details::before,.karten li::before,.roadmap li::before,.schritte li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stueck,#FFF9EA);clip-path:var(--riss)}
+.blatt::before,.brief::before,.fragen details::before,.karten li::before,.schritte li::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--stueck,#FFF9EA);clip-path:var(--riss)}
 .blatt{padding:clamp(28px,5vw,52px)}
 .schief-l{transform:rotate(-.7deg)}.schief-r{transform:rotate(.6deg)}
 
@@ -190,19 +190,56 @@ footer .zweig-marke{margin-top:20px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knopf{transition:none}}
 
-/* Roadmap: senkrechter Weg mit Stationen, „Hier stehen wir“ leuchtet */
-.roadmap{list-style:none;margin:44px auto 0;padding:0 0 0 56px;max-width:760px;position:relative}
-.roadmap::before{content:"";position:absolute;left:21px;top:10px;bottom:30px;border-left:4px dashed rgba(142,53,22,.45)}
-.roadmap li{position:relative;padding:22px 22px 24px;margin-bottom:24px}
-.roadmap li:last-child{margin-bottom:0;--stueck:#E3EBDC}
-.roadmap li::after{content:"";position:absolute;left:-46px;top:26px;width:26px;height:26px;border-radius:50%;background:var(--papier);border:4px solid var(--terra-tief)}
-.roadmap li.jetzt{--stueck:#FFF0C4}
-.roadmap li.jetzt::after{left:-50px;top:22px;width:34px;height:34px;background:var(--senf);border-color:var(--terra);box-shadow:0 0 0 6px rgba(242,182,50,.35),0 0 18px rgba(242,182,50,.9)}
-.roadmap li:last-child::after{background:var(--gruen);border-color:var(--gruen)}
-.roadmap .wann{display:inline-block;font:700 25px/1 "Caveat",cursive;color:var(--terra-tief)}
-.roadmap li.jetzt .wann{background:var(--terra);color:#FFF6E2;padding:6px 12px 4px;border-radius:8px}
-.roadmap h3{margin-top:8px}
-.roadmap p{margin-top:8px;color:var(--leise)}
+/* Reisekarte im Papier- und Filzstil */
+#weg{--bg:#e6d7b6;background-image:repeating-linear-gradient(0deg,transparent 0 23px,#6c634213 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#6c634213 23px 24px)}
+.reisekarte{position:relative;display:grid;max-width:980px;background:#fff8e6;border:1px solid #a49171;box-shadow:4px 5px 0 #c6b38d,6px 12px 24px #48361525}
+.reisekarte::before{content:"";height:7px;grid-column:1/-1;background:repeating-linear-gradient(125deg,#98432f 0 15px,#fff8e6 15px 29px,#415b60 29px 44px,#fff8e6 44px 58px)}
+.postkarte{position:relative;padding:clamp(22px,4vw,48px);align-self:stretch;background:radial-gradient(ellipse at 30% 90%,#ead4a43d,transparent 68%)}
+.postmotiv{width:53%;margin:0 2% 12px auto;padding:9px;transform:rotate(5deg);background:#fffdf1;box-shadow:1px 3px 4px #44352640;outline:2px dashed #b6a281;outline-offset:-4px}
+.postmotiv img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.postroute{position:absolute;top:15%;left:5%;width:43%;transform:rotate(-9deg);color:var(--terra-tief);overflow:visible}
+.postroute .faden{stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.012 .024}
+.postroute circle{fill:currentColor}
+.postkarte>.hand,.reisebericht>.hand{color:var(--terra-tief);font-size:clamp(24px,3vw,30px)}
+.postkarte h2{font-size:clamp(38px,3.8vw,48px);hyphens:none;line-height:1.04;margin:5px 0 14px;letter-spacing:-.035em;color:#213e37}
+.postkarte h2 em{font-style:normal;color:var(--terra-tief)}
+.postkarte p,.reisehalte p,.reisebericht{font-size:clamp(17px,1.5vw,19px);line-height:1.48}
+.reisehalte{margin:0;padding:8px clamp(16px,3vw,40px) 18px;list-style:none}
+.reisehalte li{position:relative;border-bottom:1px solid #ae977b78}
+.reisehalte li:last-child{border:0}
+.reisehalte summary{position:relative;display:grid;grid-template-columns:34px 1fr 10px;align-items:center;gap:12px;padding:13px 3px;min-height:60px;font:600 clamp(20px,2vw,25px)/1.15 "Fraunces",Georgia,serif;color:#283d34;cursor:pointer;list-style:none}
+.reisehalte summary::-webkit-details-marker{display:none}
+.reisehalte summary::after{content:"";width:8px;height:8px;border:solid var(--terra-tief);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:end;margin-right:3px}
+.reisehalte details[open] summary::after{transform:rotate(225deg)}
+.reisehalte small{display:block;color:var(--terra-tief);font:700 19px/1 "Caveat",cursive;margin:0 0 3px}
+.haltnummer{display:grid;place-items:center;width:34px;height:34px;border:1px solid #a79a7f;border-radius:50%;font:600 16px/1 "Plex",sans-serif;font-variant-numeric:tabular-nums}
+.reisehalte li:first-child .haltnummer{background:#ecc359;border-color:#a07936}
+.reisehalte li:last-child .haltnummer{background:#35594a;border-color:#35594a;color:white}
+.reisehalte details[open] summary{color:var(--terra-tief)}
+.reisehalte p{padding:0 5px 16px 49px;color:var(--leise-hell)}
+.reisehalte summary:focus-visible{outline:2px solid #8e3516;outline-offset:1px}
+.reisebericht{grid-column:1/-1;padding:13px clamp(20px,4vw,48px) 17px;border-top:1px dashed #a49171;color:#433d30}
+.reisebericht>.hand{display:block}
+@media(min-width:740px){
+  .reisekarte{grid-template-columns:1fr 1.05fr}
+  .postkarte{border-right:1px dashed #b3a184}
+  .reisehalte{align-self:center;padding-block:28px}
+}
+@media(max-width:739px){
+  .postmotiv{width:36%;max-width:160px;float:right;margin:4px 0 12px 8px}
+  .postroute{width:23%;top:5%;left:40%;transform:rotate(-2deg)}
+  .postkarte{border-bottom:1px dashed #b3a184;padding-top:30px}
+  .postkarte h2{clear:both;font-size:clamp(34px,8vw,46px)}
+  .postkarte p{clear:both}
+}
+@media(prefers-reduced-motion:no-preference){
+  .reisekarte.angekommen .postroute{animation:reisezeichnen 1.4s ease-out both}
+  .reisekarte.angekommen .postmotiv{animation:markensetzen .65s ease-out both}
+  .reisehalte details[open] p{animation:reiseoeffnen .24s ease-out}
+  @keyframes reisezeichnen{from{clip-path:inset(-20% 105% -20% -10%)}to{clip-path:inset(-20% -10% -20% -10%)}}
+  @keyframes markensetzen{from{transform:translateY(-8px) rotate(9deg)}to{transform:rotate(5deg)}}
+  @keyframes reiseoeffnen{from{opacity:.35;transform:translateY(-4px)}to{opacity:1;transform:none}}
+}
 .hinweis-klein{margin-top:24px;font-size:17px;color:var(--leise);border-top:1.5px dashed rgba(242,182,50,.5);padding-top:14px}
 .titel--links{text-align:left}.titel--links h2::after{margin-left:0}
 @media(min-width:760px){.karten--5 li:last-child{grid-column:1/-1}}

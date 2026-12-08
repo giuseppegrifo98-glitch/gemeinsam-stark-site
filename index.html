@@ -13,7 +13,7 @@
 <meta property="og:locale" content="de_DE">
 <link rel="icon" href="assets/logo.png?v=2">
 <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=2">
+<link rel="stylesheet" href="stil.css?v=3">
 </head>
 <body>
 
@@ -126,20 +126,41 @@
 </section>
 
 <!-- 6 Was wir vorhaben -->
-<section id="weg">
-  <div class="rahmen">
-    <div class="titel">
+<section id="weg" aria-labelledby="weg-titel">
+  <div class="rahmen reisekarte">
+    <div class="postkarte">
+      <div class="postmotiv"><img src="assets/bilder/filz-kreis-720.webp" width="720" height="480" loading="lazy" alt=""></div>
+      <svg class="postroute" viewBox="0 0 250 90" fill="none" aria-hidden="true">
+        <path class="faden" pathLength="1" d="M8 70C42 88 122 73 121 44C120 17 74 31 96 53S167 61 235 12"/>
+        <circle cx="8" cy="70" r="5"/><circle cx="235" cy="12" r="5"/>
+      </svg>
       <span class="hand">Unsere Roadmap</span>
-      <h2>Was wir vorhaben</h2>
-      <p>Wir wollen viel, darum gehen wir Schritt für Schritt. Und sagen offen, wo wir gerade stehen.</p>
+      <h2 id="weg-titel">Von Pforzheim<br><em>in die Welt.</em></h2>
+      <p>Wir fangen mit einem Besuch an. Später wollen wir auf Reisen mit Menschen vor Ort helfen.</p>
     </div>
-    <ol class="roadmap">
-      <li class="jetzt"><span class="wann">Hier stehen wir</span><h3>Die ersten Besuche vorbereiten</h3><p>Wir suchen die ersten Einrichtungen in Pforzheim und Umgebung, die uns einladen, und Menschen, die mithelfen. Der Anfang: Zeit schenken, zuhören, Musik.</p></li>
-      <li><span class="wann">Schritt 2</span><h3>Regelmäßig wiederkommen</h3><p>Feste Besuchstermine und ein Team aus Helfern und Musikern. Damit aus einem schönen Nachmittag etwas wird, auf das man sich jeden Monat freut.</p></li>
-      <li><span class="wann">Schritt 3</span><h3>Den Verein gründen</h3><p>Ein fester, sauberer Rahmen: Mitglieder, klare Regeln, ein eigenes Konto und offene Zahlen. Erst dann nehmen wir Spenden an.</p></li>
-      <li><span class="wann">Schritt 4</span><h3>Mehr Orte, mehr Menschen</h3><p>Kinder- und Jugendeinrichtungen, Krankenhäuser, Menschen, die allein sind. Und später vielleicht auch Tiere in Not.</p></li>
-      <li><span class="wann">Unser Ziel</span><h3>Liebe weitergeben, wo sie gebraucht wird</h3><p>Größere Hilfsprojekte für Menschen in Not, Musik und Feste, die Menschen zusammenbringen.</p></li>
+    <ol class="reisehalte" aria-label="Unser Weg in fünf Stationen">
+      <li><details open>
+        <summary><span class="haltnummer" aria-hidden="true">01</span><span><small>Hier stehen wir</small>Erste Besuche</span></summary>
+        <p>In den nächsten Monaten möchten wir ein Seniorenheim oder eine Kindereinrichtung besuchen. Mit dabei sind unsere Handpan und Zeit zum Zuhören.</p>
+      </details></li>
+      <li><details>
+        <summary><span class="haltnummer" aria-hidden="true">02</span>Wiederkommen</summary>
+        <p>Mit Helfern und Musikern wollen wir jeden Monat wiederkommen. So kann aus einem ersten Besuch eine Freundschaft wachsen.</p>
+      </details></li>
+      <li><details>
+        <summary><span class="haltnummer" aria-hidden="true">03</span>Den Verein gründen</summary>
+        <p>Wir wollen einen Verein mit klaren Regeln, eigenem Konto und offenen Zahlen gründen. Erst dann nehmen wir Spenden an.</p>
+      </details></li>
+      <li><details>
+        <summary><span class="haltnummer" aria-hidden="true">04</span>Mehr Menschen erreichen</summary>
+        <p>Wir möchten auch Jugendgruppen, Menschen im Krankenhaus und Menschen besuchen, die oft allein sind. Später könnten Aktionen für Tiere dazukommen.</p>
+      </details></li>
+      <li><details>
+        <summary><span class="haltnummer" aria-hidden="true">05</span><span><small>Unser Ziel</small>Weltweit helfen</span></summary>
+        <p>Auf seinen Reisen möchte Giuseppe mit Initiativen vor Ort Aktionen starten, etwa für Kinder ohne Eltern auf den Philippinen. Auch Projekte in afrikanischen Ländern sind denkbar.</p>
+      </details></li>
     </ol>
+    <p class="reisebericht"><span class="hand">Komm mit auf die Reise</span> Ab dem ersten Besuch wollen wir in Videos und Beiträgen für Deutschland, Österreich und die Schweiz erzählen, was wir gemeinsam erleben.</p>
   </div>
 </section>
 
@@ -210,6 +231,6 @@
   <p class="zweig-klein">ein Zweig von <a href="https://awakening.community" rel="noopener">Awakening.community</a></p>
 </footer>
 
-<script src="seite.js?v=1" defer></script>
+<script src="seite.js?v=2" defer></script>
 </body>
 </html>
