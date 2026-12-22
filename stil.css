@@ -12,7 +12,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:78px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papier);color:var(--tinte);font:400 20px/1.65 "Plex",system-ui,sans-serif;overflow-x:hidden}
-body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/bilder/filz-korn.png);opacity:.75}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;background:url(assets/bilder/filz-korn.png);opacity:.3}
 img{max-width:100%;height:auto;display:block}
 h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;margin:0;overflow-wrap:break-word;hyphens:auto}
 h3{hyphens:manual}
