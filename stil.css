@@ -84,22 +84,42 @@ section{position:relative;padding:clamp(70px,10vw,116px) 0;background:var(--bg);
 @media(min-width:420px){.marke{font-size:23px}}
 
 /* Kopfbereich */
-.hero{min-height:calc(100svh - 64px);padding:0 0 46px;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;isolation:isolate;--bg:var(--nacht);--text:#FFF3D9;--leise:#F0E6D0;--akzent:var(--senf)}
-.hero-bild{position:absolute;inset:0;z-index:-3;background:var(--nacht) url(assets/bilder/band-gemeinschaft-900.jpg) 50% 100%/cover no-repeat}
-@media(min-width:900px){.hero-bild{background-image:url(assets/bilder/band-gemeinschaft-1600.jpg)}}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(21,27,52,.95) 0,rgba(21,27,52,.9) 40%,rgba(21,27,52,.55) 62%,rgba(21,27,52,.05) 84%)}
-.hero-text{padding:clamp(28px,6vh,72px) 20px 0;text-align:center;max-width:760px;margin-inline:auto;text-shadow:0 1px 2px rgba(15,18,40,.9),0 2px 16px rgba(15,18,40,.8)}
-.hero .ort{font:700 25px/1 "Caveat",cursive;color:var(--senf)}
-.hero h1{margin-top:8px;font-size:clamp(52px,30px + 7vw,104px);letter-spacing:-.015em;color:#FFF6E2}
-.hero .unter{display:block;margin-top:8px;font:700 clamp(28px,22px + 1.6vw,40px)/1.15 "Caveat",cursive;color:var(--senf)}
-.hero .lede{margin-top:18px;font-size:clamp(20px,18px + .5vw,23px);line-height:1.55;font-weight:500}
-.hero-tat{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:none}
-.hero .weg{color:#FFF3D9;text-shadow:0 1px 8px rgba(15,18,40,.9)}
+.hero{padding:0;display:grid;isolation:isolate;overflow:hidden;--bg:var(--nacht);--text:#FFF3D9;--akzent:var(--senf)}
+.hero-bild{grid-row:2;height:clamp(280px,38svh,420px);background:url(assets/bilder/band-gemeinschaft-900.jpg) 12% 65%/cover no-repeat;position:relative}
+.hero-bild::before{content:"";position:absolute;inset:-1px 0 0;background:linear-gradient(to bottom,var(--nacht),transparent 40%)}
+.hero-text{padding:clamp(28px,5vh,58px) 16px 0;text-align:center;max-width:820px;margin-inline:auto;z-index:1}
+.hero .ort{font:700 clamp(25px,2.4vw,32px)/1.1 "Caveat",cursive;color:var(--senf)}
+.hero h1{margin-top:14px;font-size:clamp(30px,9.6vw,80px);letter-spacing:-.025em;color:#FFF6E2;hyphens:none;line-height:1.08}
+.hero .lede{max-width:550px;margin:20px auto 0;font-size:clamp(19px,1.8vw,22px);line-height:1.5;text-wrap:balance}
+.hero-tat{margin-top:24px;display:flex;justify-content:center;align-items:center;gap:clamp(14px,5vw,36px);flex-wrap:wrap}
+.hero .weg{color:#FFF3D9;font-size:19px}
+.hero .knopf,.leiste .knopf{background:#ac431f}
+.knopf:focus-visible{outline:3px solid var(--senf);outline-offset:6px}
+@media(min-width:700px){
+ .hero-bild{background-image:url(assets/bilder/band-gemeinschaft-1600.jpg);height:clamp(330px,34vw,580px);background-position:50% 66%}
+ .hero-bild::before{background:linear-gradient(to bottom,var(--nacht),transparent 42%)}
+ .hero-text{margin-bottom:-28px}
+}
+@media(max-width:385px){
+ .marke{font-size:clamp(16px,5vw,19px);gap:6px}
+ .marke img{width:34px;height:34px}
+ .knopf--klein{font-size:16px;padding-inline:14px}
+ .hero-tat .knopf{padding-inline:22px}
+ .hero .weg{font-size:17px}
+}
+.titel h2{text-wrap:balance;hyphens:manual}
+.kinder h3{margin-top:0;color:var(--terra-tief);font:700 33px/1.1 "Caveat",cursive}
+@media(min-width:760px){.karten.kinder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#was .titel h2{max-width:22ch;margin:auto}
+#was .fakten{border-top:2px dashed #c9ab7c;padding-top:20px}
+.brief .wege{grid-template-columns:minmax(0,1fr)}
+.brief .weg{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:420px){.brief .adresse,.brief .weg{font-size:17px}.brief h2{font-size:29px}}
 .zweig-marke{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 16px 8px 10px;border-radius:99px;background:rgba(27,35,64,.82);border:1.5px dashed rgba(242,182,50,.7);
   color:#FFF3D9;font-size:17px;font-weight:600;text-decoration:none;text-shadow:none}
 .zweig-marke svg{width:38px;height:23px;color:var(--senf);flex:none}
 
-/* Kurz erklärt: drei Fakten */
+/* Kurz erklärt */
 .fakten{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
 .fakten li{display:flex;gap:14px;align-items:flex-start;padding:4px 0}
 .fakten svg{width:44px;height:44px;flex:none;padding:9px;border-radius:50%;background:var(--nacht);color:var(--senf);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -135,7 +155,7 @@ section{position:relative;padding:clamp(70px,10vw,116px) 0;background:var(--bg);
 .karten li:nth-child(4n+3){--stueck:#FFF0C4}
 .karten li:nth-child(4n){--stueck:#E3EBDC}
 .karten svg{width:50px;height:50px;padding:10px;border-radius:50%;background:var(--nacht);color:var(--senf);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.karten h3{margin-top:14px}
+.karten:not(.kinder) h3{margin-top:14px}
 .karten p{margin-top:8px;color:var(--leise)}
 @media(min-width:760px){.karten{grid-template-columns:1fr 1fr}}
 
